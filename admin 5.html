@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Article</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      color: #333;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background-color: #1a1a1a;
+      color: #fff;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .menu-list li a {
+    display: block;
+    text-decoration: none;   /* REMOVE UNDERLINE */
+    color: #fff;
+    padding: 14px 15px;
+    font-size: 16px;
+    border-radius: 6px;
+    transition: background 0.3s;
+    margin-bottom: 5px;
+}
+
+.menu-list li a:visited {
+    color: #fff; /* Prevent visited link turning blue/purple */
+}
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .menu-list {
+      list-style: none;
+    }
+
+    .menu-list li {
+      padding: 14px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+
+    .menu-list li:hover {
+      background-color: #333;
+    }
+
+    .menu-list li.active {
+      background-color: #333;
+      font-weight: 600;
+    }
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .add-btn {
+      background-color: #5d6d5b;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .add-btn:hover { background-color: #4a5a47; }
+
+    .search-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 300px;
+      max-width: 420px;
+    }
+
+    .search-bar {
+      width: 100%;
+      padding: 10px 40px 10px 12px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 12px;
+      color: #888;
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    /* Table */
+    .article-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    .article-table th {
+      text-align: left;
+      padding: 12px 15px;
+      border-bottom: 2px solid #eee;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .article-table td {
+      padding: 15px;
+      border-bottom: 1px solid #f0f0f0;
+      vertical-align: middle;
+    }
+
+    .article-table tr:hover {
+      background-color: #f9f9f9;
+    }
+
+    .edit-btn, .delete-btn {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+      color: #fff;
+    }
+
+    .edit-btn {
+      background-color: #5d6d5b;
+    }
+    .edit-btn:hover { background-color: #4a5a47; }
+
+    .delete-btn {
+      background-color: #d65d5b;
+    }
+    .delete-btn:hover { background-color: #b54a47; }
+
+    /* Responsive rules */
+    @media (max-width: 992px) {
+      .controls { flex-direction: column; align-items: stretch; }
+      .search-container { max-width: none; }
+    }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; padding: 20px; }
+      .main-content { padding: 20px; }
+
+      .article-table thead { display: none; }
+      .article-table, .article-table tbody, .article-table tr, .article-table td { display: block; width: 100%; }
+      .article-table tr { margin-bottom: 12px; border: 1px solid #f0f0f0; border-radius: 8px; padding: 10px; }
+      .article-table td { padding: 8px 10px; border: none; }
+      .article-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #555;
+      }
+
+      .page-title { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">MENU</div>
+
+        <div class="menu-title">Menu</div>
+
+        <ul class="menu-list">
+            <li><a href="admin 2.html" class="active">DASHBOARD</a></li>
+            <li><a href="admin 5.html">MANAGE ARTICLE</a></li>
+            <li><a href="admin 3.html">ADD / EDIT ARTICLE</a></li>
+            <li><a href="admin 4.html">MANAGE USER</a></li>
+            <li><a href="admin 1.html">LOGOUT</a></li>
+        </ul>
+    </aside>
+  <!-- Main Content -->
+  <main class="main-content">
+    <h1 class="page-title">MANAGE ARTICLE</h1>
+
+    <div class="controls">
+      <button class="add-btn">ADD ARTICLE</button>
+
+      <div class="search-container">
+        <input type="text" class="search-bar" placeholder="SEARCH BAR" />
+        <span class="search-icon">🔍</span>
+      </div>
+    </div>
+
+    <table class="article-table">
+      <thead>
+        <tr>
+          <th>TITLE</th>
+          <th>CATEGORY</th>
+          <th>DATE</th>
+          <th>EDIT</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td data-label="TITLE">POLITICS DAY</td>
+          <td data-label="CATEGORY">POLITICS</td>
+          <td data-label="DATE">26-08-24</td>
+          <td data-label="EDIT">
+            <button class="edit-btn">EDIT</button>
+            <button class="delete-btn">DLT</button>
+          </td>
+        </tr>
+
+        <tr>
+          <td data-label="TITLE">CITY LAUNCH</td>
+          <td data-label="CATEGORY">LOCAL</td>
+          <td data-label="DATE">15-07-24</td>
+          <td data-label="EDIT">
+            <button class="edit-btn">EDIT</button>
+            <button class="delete-btn">DLT</button>
+          </td>
+        </tr>
+
+        <tr>
+          <td data-label="TITLE">SPORTS UPDATE</td>
+          <td data-label="CATEGORY">SPORTS</td>
+          <td data-label="DATE">02-06-24</td>
+          <td data-label="EDIT">
+            <button class="edit-btn">EDIT</button>
+            <button class="delete-btn">DLT</button>
+          </td>
+        </tr>
+
+        <!-- More sample rows, fill or generate dynamically as needed -->
+      </tbody>
+    </table>
+  </main>
+
+</body>
+</html>

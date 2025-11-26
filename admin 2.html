@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fff;
+            color: #333;
+            display: flex;
+            min-height: 100vh;
+        }
+
+             /* Sidebar */
+            .sidebar {
+                width: 280px;
+                background-color: #1a1a1a;
+                color: #fff;
+                padding: 30px 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .menu-list li a {
+        display: block;
+        text-decoration: none;   /* REMOVE UNDERLINE */
+        color: #fff;
+        padding: 14px 15px;
+        font-size: 16px;
+        border-radius: 6px;
+        transition: background 0.3s;
+        margin-bottom: 5px;
+    }
+
+    .menu-list li a:visited {
+        color: #fff; /* Prevent visited link turning blue/purple */
+    }
+
+            .logo {
+                font-size: 28px;
+                font-weight: bold;
+                display: flex;
+                justify-content: center;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .logo::before {
+                content: "≡ ";
+                width: 20px;
+                height: 20px;
+                background: linear-gradient(to bottom, #aaa 4px, transparent 4px, #aaa 8px, transparent 8px, #aaa 12px, transparent 12px);
+                background-size: 100% 4px;
+            }
+
+            .menu-list {
+                list-style: none;
+            }
+
+            .menu-list li {
+                padding: 14px 15px;
+                font-size: 16px;
+                cursor: pointer;
+                transition: background 0.3s;
+                border-radius: 6px;
+                margin-bottom: 5px;
+            }
+
+            .menu-list li:hover {
+            background-color: #333;
+        }
+
+        .menu-list li.active {
+            background-color: #333;
+            font-weight: 600;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .dashboard-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .stats {
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 18px;
+            border: 1.5px solid #333;
+            border-radius: 6px;
+            background: #fafafa;
+        }
+
+        .log-section {
+            max-width: 700px;
+            margin: 20px auto 0;
+            padding: 20px;
+            border: 1.5px solid #333;
+            border-radius: 6px;
+            background: #fafafa;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">MENU</div>
+        <div class="menu-title">Menu</div>
+
+        <ul class="menu-list">
+            <li class="active"><a href="admin 2.html">DASHBOARD</a></li>
+            <li><a href="admin 5.html">MANAGE ARTICLE</a></li>
+            <li><a href="admin 3.html">ADD / EDIT ARTICLE</a></li>
+            <li><a href="admin 4.html">MANAGE USER</a></li>
+            <li><a href="admin 1.html">LOGOUT</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <h1 class="dashboard-title">DASHBOARD</h1>
+
+        <div class="stats">
+            <div class="stat-item">TOTAL ARTICLES: <span>$</span></div>
+            <div class="stat-item">PENDING APPROVALS: <span>$</span></div>
+        </div>
+
+        <div class="log-section">RECENT INTERACTIONS: LOG</div>
+    </main>
+
+</body>
+</html>
